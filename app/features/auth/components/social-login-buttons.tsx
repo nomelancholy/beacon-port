@@ -13,9 +13,16 @@ function GoogleIcon() {
   );
 }
 
-export function SocialLoginButtons({ mode, action }: { mode: "login" | "signup"; action?: string }) {
+export function SocialLoginButtons({
+  mode,
+  action,
+  label = mode === "signup" ? "시작하기" : "로그인",
+}: {
+  mode: "login" | "signup";
+  action?: string;
+  label?: string;
+}) {
   const actionData = useActionData<{ error?: string }>();
-  const label = mode === "signup" ? "시작하기" : "로그인";
   return (
     <Form method="post" action={action} reloadDocument className="space-y-3" aria-label="소셜 로그인">
       <Button type="submit" name="intent" value={`google-${mode}`} variant="outline"

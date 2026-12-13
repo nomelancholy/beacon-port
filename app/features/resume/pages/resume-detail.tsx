@@ -808,8 +808,7 @@ export default function ResumeDetail({ loaderData }: Route.ComponentProps) {
                 className="group text-white border-gray-600 hover:bg-gray-800 hover:text-white hover:border-gray-500 transition-all duration-200 ease-in-out transform hover:scale-105 active:scale-95 cursor-pointer text-xs sm:text-sm"
               >
                 <Printer className="h-3 w-3 sm:h-4 sm:w-4 mr-1 sm:mr-2 transition-transform duration-200 group-hover:rotate-12" />
-                <span className="hidden sm:inline">출력</span>
-                <span className="sm:hidden">출력</span>
+                <span>PDF 저장·출력</span>
               </Button>
             </div>
           </div>

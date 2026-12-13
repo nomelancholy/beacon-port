@@ -37,6 +37,7 @@
     "lucide-react": "^0.562.0",
     "motion": "^12.23.26",
     "postgres": "^3.4.7",
+    "pretendard": "^1.3.9",
     "react": "^19.2.3",
     "react-dnd": "^16.0.1",
     "react-dnd-html5-backend": "^16.0.1",
