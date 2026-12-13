@@ -5,6 +5,9 @@ import { TypingAnimation } from "../components/ui/typing-animation";
 import { FeatureExamples } from "../components/feature-examples";
 import { createSupabaseServerClient } from "~/supabase/server";
 import { SocialLoginButtons } from "../features/auth/components/social-login-buttons";
+import { VisitorStats } from "../components/visitor-stats";
+import { BannerSlot } from "../components/banner-slot";
+import { BANNER_SLOTS } from "~/lib/banner-desk";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -41,6 +44,8 @@ export default function Home({ loaderData }: Route.ComponentProps) {
             BEACON PORT
           </TypingAnimation>
         </div>
+        {/* 오늘/누적 방문자: 모바일에서는 로고 아래 줄 */}
+        <VisitorStats className="order-last sm:order-none" />
         {/* TODO: 둘러보기 기능 추가 */}
         <nav aria-label="주 메뉴" className="ml-auto">
           <Link
@@ -89,6 +94,8 @@ export default function Home({ loaderData }: Route.ComponentProps) {
 
         <FeatureExamples />
       </main>
+
+      <BannerSlot id={BANNER_SLOTS.homeBottom} className="px-4 pb-4" />
     </div>
   );
 }

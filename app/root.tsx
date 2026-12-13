@@ -17,6 +17,7 @@ import { Footer } from "./components/ui/footer";
 import type { Route } from "./+types/root";
 import "./app.css";
 import { cn } from "~/lib/utils";
+import { bannerDesk } from "~/lib/banner-desk";
 
 export const loader = ({ request }: Route.LoaderArgs) => ({
   siteUrl: new URL(request.url).origin,
@@ -60,6 +61,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
         />
         <Meta />
         <Links />
+        {/* 배너데스크: 방문자 집계 + 광고 자리 렌더링 */}
+        {bannerDesk && (
+          <script src={`${bannerDesk.origin}/embed.js`} data-site={bannerDesk.site} async />
+        )}
       </head>
       <body>
         {children}

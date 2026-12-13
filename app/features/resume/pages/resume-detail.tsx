@@ -31,6 +31,8 @@ import { createSupabaseServerClient } from "~/supabase/server";
 import { cn } from "~/lib/utils";
 import { useToast, Toast } from "../../../components/ui/toast";
 import { Loader2 } from "lucide-react";
+import { BannerSlot } from "~/components/banner-slot";
+import { BANNER_SLOTS } from "~/lib/banner-desk";
 import {
   Bar,
   BarChart,
@@ -1369,6 +1371,7 @@ export default function ResumeDetail({ loaderData }: Route.ComponentProps) {
           )}
         </div>
       </div>
+      <BannerSlot id={BANNER_SLOTS.resumeBottom} className="px-4 pb-8" />
       {toast && (
         <Toast message={toast.message} type={toast.type} onClose={hideToast} />
       )}
